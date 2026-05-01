@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT Practice System</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f4f7fb;
+}
+
+header{
+    background:#020e29;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.subject{
+    background:white;
+    margin-bottom:40px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.subject h2{
+    color:#2563eb;
+}
+
+.question{
+    margin-top:25px;
+    padding-bottom:20px;
+    border-bottom:1px solid #ddd;
+}
+
+label{
+    display:block;
+    margin:8px 0;
+    padding:10px;
+    border:1px solid #4e0909;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+label:hover{
+    background:#eef3ff;
+}
+
+.correct{
+    background:#d1fae5 !important;
+    border-color:green;
+}
+
+.wrong{
+    background:#fee2e2 !important;
+    border-color:red;
+}
+
+button{
+    display:block;
+    margin:40px auto;
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#result{
+    text-align:center;
+    font-size:1.4rem;
+    font-weight:bold;
+    margin-bottom:40px;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.auth-box{
+    width:90%;
+    max-width:400px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.auth-box input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.dark-mode{
+    background:#0f172a;
+    color:white;
+}
+
+.dark-mode .subject,
+.dark-mode .auth-box{
+    background:#1e293b;
+    color:white;
+}
+
+.dark-mode label{
+    border-color:#475569;
+}
+
+#timer{
+    margin-top:15px;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+#darkBtn{
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>CBT Practice System</h1>
+    <p>Interactive CBT Platform</p>
+    <div id="timer">Time Left: 10:00</div>
+    <button onclick="toggleDarkMode()" id="darkBtn">Toggle Dark Mode</button>
+</header>
+
+<div class="auth-box" id="authBox">
+<h2>Login / Sign Up</h2>
+<input type="text" id="username" placeholder="Enter Username">
+<input type="password" id="password" placeholder="Enter Password">
+<button onclick="login()">Enter CBT System</button>
+</div>
+
+<div class="container" id="quizContainer" style="display:none;">
+
+<!-- MTH101 -->
+<div class="subject">
+<h2>MTH101</h2>
+
+<div class="question">
+<h3>1. What is 2³?</h3>
+<label><input type="radio" name="q1" value="A"> A. 4</label>
+<label><input type="radio" name="q1" value="B"> B. 6</label>
+<label><input type="radio" name="q1" value="C"> C. 8</label>
+<label><input type="radio" name="q1" value="D"> D. 16</label>
+</div>
+
+<div class="question">
+<h3>2. Simplify log₁₀100</h3>
+<label><input type="radio" name="q2" value="A"> A. 1</label>
+<label><input type="radio" name="q2" value="B"> B. 2</label>
+<label><input type="radio" name="q2" value="C"> C. 10</label>
+<label><input type="radio" name="q2" value="D"> D. 100</label>
+</div>
+
+<div class="question">
+<h3>3. What is 5! ?</h3>
+<label><input type="radio" name="q3" value="A"> A. 20</label>
+<label><input type="radio" name="q3" value="B"> B. 60</label>
+<label><input type="radio" name="q3" value="C"> C. 100</label>
+<label><input type="radio" name="q3" value="D"> D. 120</label>
+</div>
+
+<div class="question">
+<h3>4. The value of i² is:</h3>
+<label><input type="radio" name="q4" value="A"> A. 1</label>
+<label><input type="radio" name="q4" value="B"> B. -1</label>
+<label><input type="radio" name="q4" value="C"> C. i</label>
+<label><input type="radio" name="q4" value="D"> D. 0</label>
+</div>
+</div>
+
+<!-- GST101 -->
+<div class="subject">
+<h2>GST101</h2>
+
+<div class="question">
+<h3>5. Which improves vocabulary?</h3>
+<label><input type="radio" name="q5" value="A"> A. Reading</label>
+<label><input type="radio" name="q5" value="B"> B. Sleeping</label>
+<label><input type="radio" name="q5" value="C"> C. Fighting</label>
+<label><input type="radio" name="q5" value="D"> D. Noise</label>
+</div>
+
+<div class="question">
+<h3>6. Time management helps students to:</h3>
+<label><input type="radio" name="q6" value="A"> A. Waste time</label>
+<label><input type="radio" name="q6" value="B"> B. Stay organized</label>
+<label><input type="radio" name="q6" value="C"> C. Skip lectures</label>
+<label><input type="radio" name="q6" value="D"> D. Sleep always</label>
+</div>
+
+<div class="question">
+<h3>7. Listening skills help in:</h3>
+<label><input type="radio" name="q7" value="A"> A. Communication</label>
+<label><input type="radio" name="q7" value="B"> B. Sleeping</label>
+<label><input type="radio" name="q7" value="C"> C. Dancing</label>
+<label><input type="radio" name="q7" value="D"> D. Fighting</label>
+</div>
+
+<div class="question">
+<h3>8. A paragraph contains:</h3>
+<label><input type="radio" name="q8" value="A"> A. One main idea</label>
+<label><input type="radio" name="q8" value="B"> B. Random ideas</label>
+<label><input type="radio" name="q8" value="C"> C. Pictures only</label>
+<label><input type="radio" name="q8" value="D"> D. None</label>
+</div>
+</div>
+
+<!-- CHEM101 -->
+<div class="subject">
+<h2>CHEM101</h2>
+
+<div class="question">
+<h3>9. Avogadro number is:</h3>
+<label><input type="radio" name="q9" value="A"> A. 6.02 × 10²³</label>
+<label><input type="radio" name="q9" value="B"> B. 3 × 10⁸</label>
+<label><input type="radio" name="q9" value="C"> C. 22.4</label>
+<label><input type="radio" name="q9" value="D"> D. 9.8</label>
+</div>
+
+<div class="question">
+<h3>10. Water has the formula:</h3>
+<label><input type="radio" name="q10" value="A"> A. CO₂</label>
+<label><input type="radio" name="q10" value="B"> B. H₂O</label>
+<label><input type="radio" name="q10" value="C"> C. O₂</label>
+<label><input type="radio" name="q10" value="D"> D. NaCl</label>
+</div>
+
+<div class="question">
+<h3>11. Acids turn blue litmus:</h3>
+<label><input type="radio" name="q11" value="A"> A. Green</label>
+<label><input type="radio" name="q11" value="B"> B. Yellow</label>
+<label><input type="radio" name="q11" value="C"> C. Red</label>
+<label><input type="radio" name="q11" value="D"> D. Black</label>
+</div>
+
+<div class="question">
+<h3>12. NaCl is:</h3>
+<label><input type="radio" name="q12" value="A"> A. Sugar</label>
+<label><input type="radio" name="q12" value="B"> B. Salt</label>
+<label><input type="radio" name="q12" value="C"> C. Water</label>
+<label><input type="radio" name="q12" value="D"> D. Acid</label>
+</div>
+</div>
+
+<!-- BIO101 -->
+<div class="subject">
+<h2>BIO101</h2>
+
+<div class="question">
+<h3>13. Biology is the study of:</h3>
+<label><input type="radio" name="q13" value="A"> A. Earth</label>
+<label><input type="radio" name="q13" value="B"> B. Living things</label>
+<label><input type="radio" name="q13" value="C"> C. Stars</label>
+<label><input type="radio" name="q13" value="D"> D. Machines</label>
+</div>
+
+<div class="question">
+<h3>14. The basic unit of life is:</h3>
+<label><input type="radio" name="q14" value="A"> A. Tissue</label>
+<label><input type="radio" name="q14" value="B"> B. Organ</label>
+<label><input type="radio" name="q14" value="C"> C. Cell</label>
+<label><input type="radio" name="q14" value="D"> D. System</label>
+</div>
+
+<div class="question">
+<h3>15. Plants make food by:</h3>
+<label><input type="radio" name="q15" value="A"> A. Digestion</label>
+<label><input type="radio" name="q15" value="B"> B. Respiration</label>
+<label><input type="radio" name="q15" value="C"> C. Photosynthesis</label>
+<label><input type="radio" name="q15" value="D"> D. Excretion</label>
+</div>
+
+<div class="question">
+<h3>16. Genetics deals with:</h3>
+<label><input type="radio" name="q16" value="A"> A. Rocks</label>
+<label><input type="radio" name="q16" value="B"> B. Heredity</label>
+<label><input type="radio" name="q16" value="C"> C. Weather</label>
+<label><input type="radio" name="q16" value="D"> D. Heat</label>
+</div>
+</div>
+
+<!-- PHY101 -->
+<div class="subject">
+<h2>PHY101</h2>
+
+<div class="question">
+<h3>17. Which is a scalar quantity?</h3>
+<label><input type="radio" name="q17" value="A"> A. Force</label>
+<label><input type="radio" name="q17" value="B"> B. Velocity</label>
+<label><input type="radio" name="q17" value="C"> C. Speed</label>
+<label><input type="radio" name="q17" value="D"> D. Acceleration</label>
+</div>
+
+<div class="question">
+<h3>18. The SI unit of force is:</h3>
+<label><input type="radio" name="q18" value="A"> A. Joule</label>
+<label><input type="radio" name="q18" value="B"> B. Newton</label>
+<label><input type="radio" name="q18" value="C"> C. Watt</label>
+<label><input type="radio" name="q18" value="D"> D. Pascal</label>
+</div>
+
+<div class="question">
+<h3>19. Momentum equals:</h3>
+<label><input type="radio" name="q19" value="A"> A. ma</label>
+<label><input type="radio" name="q19" value="B"> B. mv</label>
+<label><input type="radio" name="q19" value="C"> C. Pt</label>
+<label><input type="radio" name="q19" value="D"> D. Fd</label>
+</div>
+
+<div class="question">
+<h3>20. Kinematics deals with:</h3>
+<label><input type="radio" name="q20" value="A"> A. Motion</label>
+<label><input type="radio" name="q20" value="B"> B. Heat</label>
+<label><input type="radio" name="q20" value="C"> C. Electricity</label>
+<label><input type="radio" name="q20" value="D"> D. Sound</label>
+</div>
+</div>
+
+<button onclick="checkAnswers()">Submit Quiz</button>
+
+<div id="result"></div>
+
+</div>
+
+<footer>
+<p>Xavier Study Hub • CBT Practice System</p>
+</footer>
+
+<script>
+function login(){
+    let username = document.getElementById('username').value;
+    let password = document.getElementById('password').value;
+
+    if(username !== '' && password !== ''){
+        document.getElementById('authBox').style.display = 'none';
+        document.getElementById('quizContainer').style.display = 'block';
+        startTimer();
+        shuffleQuestions();
+    } else {
+        alert('Please enter username and password');
+    }
+}
+
+function toggleDarkMode(){
+    document.body.classList.toggle('dark-mode');
+}
+
+function startTimer(){
+    let timeLeft = 900;
+
+    const timer = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+
+        document.getElementById('timer').innerHTML = `Time Left: ${minutes}:${seconds}`;
+
+        if(timeLeft <= 0){
+            clearInterval(timer);
+            alert('Time is up!');
+            checkAnswers();
+        }
+
+        timeLeft--;
+    },1000);
+}
+
+function shuffleQuestions(){
+    const subjects = document.querySelectorAll('.subject');
+
+    subjects.forEach(subject => {
+        let questions = Array.from(subject.querySelectorAll('.question'));
+
+        questions.forEach(q => subject.appendChild(q));
+    });
+}
+function checkAnswers(){
+
+const answers = {
+q1:'C',
+q2:'B',
+q3:'D',
+q4:'B',
+q5:'A',
+q6:'B',
+q7:'A',
+q8:'A',
+q9:'A',
+q10:'B',
+q11:'C',
+q12:'B',
+q13:'B',
+q14:'C',
+q15:'C',
+q16:'B',
+q17:'C',
+q18:'B',
+q19:'B',
+q20:'A'
+};
+
+let score = 0;
+
+for(let question in answers){
+
+let selected = document.querySelector(`input[name="${question}"]:checked`);
+let options = document.querySelectorAll(`input[name="${question}"]`);
+
+options.forEach(option => {
+option.parentElement.classList.remove('correct');
+option.parentElement.classList.remove('wrong');
+
+if(option.value === answers[question]){
+option.parentElement.classList.add('correct');
+}
+});
+
+if(selected){
+if(selected.value === answers[question]){
+score++;
+}else{
+selected.parentElement.classList.add('wrong');
+}
+}
+}
+
+document.getElementById('result').innerHTML = `You scored ${score} out of 20`;
+window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
